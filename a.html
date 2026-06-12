@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    form{
+        border: 2px black;
+         box-shadow:0 4px 8px gray;
+         border-radius: 8px;
+         padding:20px;
+         margin:100px auto;
+         width:500px
+    }
+</style>
+<body>
+    <form id="submit">
+        <label for="name">Enter Name</label>
+        <input type="text" id="name" placeholder="enter name">
+        <br><br>
+         <label for="email">Enter Email</label>
+        <input type="email" id="email" placeholder="enter email">
+            <br><br>
+        <label for="pwd">Enter Password</label>
+        <input type="password" id="pwd" placeholder="enter password">
+            <br><br>
+       <label for="cpwd">Confirm Password</label>
+        <input type="password" id="cpwd" placeholder="confirm password">
+            <br><br>
+        <button type="button" onclick="submitform()">Submit</button>
+    </form>
+    <script>
+       async function submitform(){
+            let uname=document.getElementById("name").value;
+            let gmail=document.getElementById("email").value;
+            let password=document.getElementById("pwd").value;
+            let confirmpwd=document.getElementById("cpwd").value;
+            if(password===confirmpwd){
+            const user={uname,gmail,password}
+            try{
+            const result=await fetch("http://localhost:3000/users",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"
+            },
+            body:JSON.stringify(user)
+            });
+            const data =await result.json();
+            console.log("saved user:",data);
+          alert("data sent successfully");
+        }
+        catch(err){
+            console.error(err);
+        }
+            }
+        }
+        
+    </script>
+</body>
+</html>
